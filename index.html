@@ -1,0 +1,153 @@
+
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>XYZ Brochure Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <span class="mark" id="mark" aria-hidden="true">X</span>
+      <div>
+        <h1>Brochure Studio</h1>
+        <p id="brandName">XYZ Coaching</p>
+      </div>
+    </div>
+    <span class="today" id="today"></span>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="layout">
+    <aside class="panel" aria-label="HR desk">
+      <div class="panel-head">
+        <h2>HR Desk</h2>
+        <p>Enter the student name and course details to generate a brochure instantly.</p>
+      </div>
+
+      <form id="form" autocomplete="off" novalidate>
+        <fieldset class="grp">
+          <legend>Student Details</legend>
+          <div class="f">
+            <label for="name">Student Name</label>
+            <input id="name" type="text" value="Vikas" placeholder="e.g., Vikas Sharma" aria-describedby="nameErr">
+            <small class="err" id="nameErr" hidden>Please enter the student's name.</small>
+          </div>
+          <div class="f">
+            <label for="wa">Student WhatsApp Number</label>
+            <input id="wa" type="tel" inputmode="tel" placeholder="10 digits, optional">
+          </div>
+        </fieldset>
+
+        <fieldset class="grp">
+          <legend>Course Details</legend>
+          <div class="f">
+            <label for="course">Select Course</label>
+            <select id="course"></select>
+          </div>
+          <div class="row2">
+            <div class="f">
+              <label for="duration">Course Duration</label>
+              <input id="duration" type="text">
+            </div>
+            <div class="f">
+              <label for="fee">Course Fee (₹)</label>
+              <input id="fee" type="number" inputmode="numeric" min="0" step="500">
+            </div>
+          </div>
+          <div class="f">
+            <label for="discount">Scholarship or Discount (₹)</label>
+            <input id="discount" type="number" inputmode="numeric" min="0" step="500" value="0">
+          </div>
+        </fieldset>
+
+        <fieldset class="grp">
+          <legend>Batch Details</legend>
+          <div class="f">
+            <label for="timing">Batch Timing</label>
+            <select id="timing"></select>
+          </div>
+          <div class="row2">
+            <div class="f">
+              <label for="mode">Learning Mode</label>
+              <select id="mode"></select>
+            </div>
+            <div class="f">
+              <label for="start">Start Date</label>
+              <input id="start" type="date">
+            </div>
+          </div>
+          <div class="f">
+            <label for="counsellor">Counsellor or HR Name</label>
+            <input id="counsellor" type="text" placeholder="Optional">
+          </div>
+        </fieldset>
+
+        <details class="more">
+          <summary>Coaching Details</summary>
+          <div class="more-body">
+            <div class="f">
+              <label for="coach">Coaching Institute Name</label>
+              <input id="coach" type="text">
+            </div>
+            <div class="f">
+              <label for="tagline">Tagline</label>
+              <input id="tagline" type="text">
+            </div>
+            <div class="f">
+              <label for="phone">Contact Number</label>
+              <input id="phone" type="tel" inputmode="tel">
+            </div>
+            <div class="f">
+              <label for="address">Address</label>
+              <textarea id="address" placeholder="This will appear at the bottom of the brochure"></textarea>
+            </div>
+            <div class="f">
+              <label for="hours">Office Hours</label>
+              <input id="hours" type="text">
+            </div>
+            <div class="f">
+              <label for="hold">Seat Reservation Period (Days)</label>
+              <input id="hold" type="number" inputmode="numeric" min="0" max="30">
+            </div>
+            <p class="hint">These details are saved in this browser.</p>
+          </div>
+        </details>
+
+        <div class="actions">
+          <button type="button" class="btn primary only-small" id="seeBtn">View Brochure</button>
+          <a class="btn" id="waBtn" href="https://wa.me/" target="_blank" rel="noopener"></a>
+          <button type="button" class="btn" id="copyBtn"></button>
+          <button type="button" class="btn" id="pdfBtn"></button>
+          <button type="button" class="btn quiet" id="newBtn"></button>
+        </div>
+
+        <div class="f" id="msgWrap" hidden>
+          <label for="msgBox">Message</label>
+          <textarea id="msgBox" readonly rows="8"></textarea>
+        </div>
+
+        <div class="recent" id="recent" hidden></div>
+      </form>
+    </aside>
+
+    <main class="brochure" id="brochure"></main>
+  </div>
+</div>
+
+<div class="cta-bar noprint" id="ctaBar"></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="js/data.js"></script>
+<script src="js/art.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
